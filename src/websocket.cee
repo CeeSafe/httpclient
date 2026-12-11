@@ -10,7 +10,7 @@
 // compresses its own from `compressMinBytes` up.
 import web_core;
 import web_transport;
-import web_tls;
+import ceetls_web;
 import encoding;
 
 /// How a WebSocket is opened, and how large its messages may be.

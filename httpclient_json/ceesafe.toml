@@ -8,6 +8,6 @@ tests = ["tests"]
 [dependencies]
 httpclient = { path = ".." }
 # The tests script their connections with web_transport's MockTransport (`Client.script`).
-web_transport = { git = "https://github.com/CeeSafe/CeeSafe.Web.git", rev = "c4b27880cec4350894393344651497d54cffce1d", dir = "packages/web_transport" }
+web_transport = { git = "https://github.com/CeeSafe/CeeSafe.Web.git", rev = "63dbf262a6bf40f773b195371c62fbba88f7dd43", dir = "packages/web_transport" }
 # ToJson, FromJson and the parser and writer behind them.
 json = { git = "https://github.com/CeeSafe/CeeSafeLibs.git", rev = "ca0a13fec248bbe192f0b61b930c8b8259175eed", dir = "json" }

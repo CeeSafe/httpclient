@@ -10,8 +10,8 @@
 // HTTP/3's frames and QPACK are this package's own (frames here, qpack.cee). The client's QPACK table holds
 // nothing, so a response's fields refer only to the static table and no stream ever waits for another.
 import web_core;
-import web_tls;
-import web_quic;
+import ceetls_web;
+import ceetls_quic;
 import httpclient;
 
 const FRAME_DATA: u64 = 0;

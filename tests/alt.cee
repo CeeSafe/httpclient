@@ -1,7 +1,7 @@
 // HTTP/3 as a transport given to the client: a stand-in here, since QUIC is another package's.
 import web_core;
 import web_transport;
-import web_tls;
+import ceetls_web;
 
 @test
 fn altSvcValues() -> Result<void, TestFailure> {

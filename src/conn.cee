@@ -3,7 +3,7 @@
 // connection that has served one exchange allocates nothing for the next.
 import web_core;
 import web_transport;
-import web_tls;
+import ceetls_web;
 
 /// The bytes' way out: TCP (or a test's mock), or TLS over it. An enum, so no call goes through `dyn`.
 enum Wire {

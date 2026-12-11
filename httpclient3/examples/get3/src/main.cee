@@ -6,8 +6,8 @@
 // The first request goes over TCP (HTTP/2 or HTTP/1.1); if the server advertises HTTP/3 (`Alt-Svc`), the next ones
 // go over it. With GET3_FIRST set, HTTP/3 is tried from the first request.
 import web_core;
-import web_tls;
-import web_quic;
+import ceetls_web;
+import ceetls_quic;
 import httpclient;
 import httpclient3;
 

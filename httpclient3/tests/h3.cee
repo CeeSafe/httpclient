@@ -1,8 +1,8 @@
 // The HTTP/3 connection against a server in the same process: web_quic's server over UDP on the loopback, with an
 // HTTP/3 responder written here from this package's own frames and QPACK encoder.
 import web_core;
-import web_tls;
-import web_quic;
+import ceetls_web;
+import ceetls_quic;
 import httpclient;
 
 fn failed(e: HttpError) -> TestFailure => TestFailure.create(HttpErrors.describe(e));

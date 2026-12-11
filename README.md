@@ -12,7 +12,7 @@ HTTP/3 and JSON in the two packages beside it. What is missing is listed under
 
 ```ceesafe
 import web_core;
-import web_tls;
+import ceetls_web;
 import httpclient;
 
 async fn fetch(http: borrow Client) -> Result<void, HttpError> {
@@ -297,8 +297,9 @@ not the same measurement.
   timed out, a response cut short); not after a response that broke HTTP or a limit, and never a POST or PATCH. The
   delay doubles from `baseMs`, varied by a fifth either way, up to `maxMs`; a `Retry-After` (seconds or an HTTP date)
   replaces it. Retries are inside redirects, and the last attempt's response is returned whatever its status.
-- **TLS** through CeeSafe.Web's `web_tls` (OpenSSL 3): `Client.withTls(options, config)`; the ALPN it offers
-  chooses the version.
+- **TLS** through ceetls's `ceetls_web` (TLS written in CeeSafe, with `web_tls`'s API; no OpenSSL):
+  `Client.withTls(options, config)`; the ALPN it offers chooses the version. `trustSystem` reads the system's
+  roots from a file, so async code builds its configuration outside the task or calls `trustMozilla`.
 
 ## What is not here yet
 
@@ -318,12 +319,12 @@ python3 tools/gen_inflate_vectors.py   # tests/data/, bodies compressed by Pytho
 (cd examples/get && ceesafec build && ./out/get https://example.com/ 3)
 ```
 
-It depends on [CeeSafe.Web](https://github.com/CeeSafe/CeeSafe.Web)'s `web_core`, `web_transport` and `web_tls`
-and [CeeSafeLibs](https://github.com/CeeSafe/CeeSafeLibs)' `encoding`, each pinned to a commit in `ceesafe.toml`
+It depends on [CeeSafe.Web](https://github.com/CeeSafe/CeeSafe.Web)'s `web_core` and `web_transport`,
+[ceetls](https://github.com/CeeSafe/ceetls)' `ceetls_web` and [CeeSafeLibs](https://github.com/CeeSafe/CeeSafeLibs)' `encoding`, each pinned to a commit in `ceesafe.toml`
 and fetched by `ceesafec`, so a clone builds on its own. Only `bench/run.py --h2` wants a CeeSafe.Web checkout
 beside this one's parent (`../../CeeSafe.Web`), for its benchmark server.
-Building needs ceesafec 0.61.0 or later (its methods' results borrow from the receiver, CeeSafe ADR 0160) and
-OpenSSL 3 (Homebrew's `openssl@3` on macOS). CeeSafe bugs and gaps met on the way are in
+Building needs ceesafec 0.95.77 or later (ceetls's floor); no OpenSSL. httpclient3's HTTP/3 goes through ceetls's
+`ceetls_quic` (QUIC over ngtcp2, ceetls its crypto). CeeSafe bugs and gaps met on the way are in
 [CEESAFE_FINDINGS.md](CEESAFE_FINDINGS.md).
 
 ## License

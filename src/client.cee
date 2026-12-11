@@ -5,7 +5,7 @@
 // A program with several worker threads makes a client for each.
 import web_core;
 import web_transport;
-import web_tls;
+import ceetls_web;
 
 /// A request to send, any number of times: its method, URL and fields, checked and encoded once.
 @noncopy
@@ -171,7 +171,7 @@ public struct Client {
         proxy: null,
     };
 
-    /// A client that also makes `https://` connections with `tls` (a web_tls `TlsConfig.client()` with its trust
+    /// A client that also makes `https://` connections with `tls` (a ceetls_web `TlsConfig.client()` with its trust
     /// set). The ALPN protocols `tls` offers choose the version: with `h2` among them, a server that picks it is
     /// spoken to over HTTP/2.
     public fn withTls(options: ClientOptions, tls: TlsConfig) -> Client => Client {

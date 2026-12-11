@@ -9,8 +9,8 @@ With httpclient's `Client`, which then uses HTTP/3 where a server offers it:
 
 ```ceesafe
 import web_core;
-import web_tls;
-import web_quic;
+import ceetls_web;
+import ceetls_quic;
 import httpclient;
 import httpclient3;
 

@@ -12,7 +12,7 @@
 // between awaits, so every task reaches it.
 import web_core;
 import web_transport;
-import web_tls;
+import ceetls_web;
 
 const FRAME_DATA: u8 = 0;
 const FRAME_HEADERS: u8 = 1;

@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  CEESAFE_VERSION: v0.69.0 # the release the packages were last tested with and are formatted by; their manifests ask for 0.61.0 or later
+  CEESAFE_VERSION: v0.95.86 # the release the packages were last tested with and are formatted by; ceetls_web asks for 0.95.77 or later
 
 jobs:
   test:
@@ -23,7 +23,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Ubuntu 26.04 for its OpenSSL 3.5, which web_quic (httpclient3) needs; 24.04 has 3.0.
+        # TLS is ceetls (no OpenSSL). OpenSSL is installed only for bench, whose comparison client, CeeSafe.Web's
+        # web_client, is built on web_tls.
         os: [macos-15, ubuntu-26.04]
     steps:
       - uses: actions/checkout@v4

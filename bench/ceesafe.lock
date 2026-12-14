@@ -1,6 +1,19 @@
 # Written by ceesafec fetch (spec/tooling.md §4.3). Commit it with ceesafe.toml.
 
 [[package]]
+name = "ceetls"
+source = "git+https://github.com/CeeSafe/ceetls.git"
+commit = "fbecc94329b39220960d1d7a19ed8e335698296a"
+hash = "sha256:0118a4dbeac78a63855f1de32b0583319800403cfcc7fe028d2b9d3b3ab1e8af"
+
+[[package]]
+name = "ceetls_web"
+source = "git+https://github.com/CeeSafe/ceetls.git"
+commit = "fbecc94329b39220960d1d7a19ed8e335698296a"
+dir = "web"
+hash = "sha256:8e7dd1b7ccf5318c1951206124fb72f857878347803db747ecbc6c72aa8197a2"
+
+[[package]]
 name = "encoding"
 source = "git+https://github.com/CeeSafe/CeeSafeLibs.git"
 commit = "ca0a13fec248bbe192f0b61b930c8b8259175eed"
@@ -14,55 +27,55 @@ source = "path+.."
 [[package]]
 name = "web_client"
 source = "git+https://github.com/CeeSafe/CeeSafe.Web.git"
-commit = "c4b27880cec4350894393344651497d54cffce1d"
+commit = "63dbf262a6bf40f773b195371c62fbba88f7dd43"
 dir = "packages/web_client"
-hash = "sha256:0e561ce6e077f15f2a48a2428e74855ed80dba6177c42d71d9e95b63337bb044"
+hash = "sha256:04bf5c74285d9cd37dcafb7de9b6d6d8aece219307b4556deb48f0334265233a"
 
 [[package]]
 name = "web_core"
 source = "git+https://github.com/CeeSafe/CeeSafe.Web.git"
-commit = "c4b27880cec4350894393344651497d54cffce1d"
+commit = "63dbf262a6bf40f773b195371c62fbba88f7dd43"
 dir = "packages/web_core"
-hash = "sha256:04d1f974bb8451f4d31d23fbd887968db77be5eab4a9cfe54ad822b51e43789c"
+hash = "sha256:ab385a247f9bb9bc981c642e71eb314f2809aaa9331ec053eecbf4b408c3e451"
 
 [[package]]
 name = "web_http"
 source = "git+https://github.com/CeeSafe/CeeSafe.Web.git"
-commit = "c4b27880cec4350894393344651497d54cffce1d"
+commit = "63dbf262a6bf40f773b195371c62fbba88f7dd43"
 dir = "packages/web_http"
-hash = "sha256:ee862a2e4e742d8ae49b0ac4a01736505aac80a5f808cccf4e87ce3801f6fa6c"
+hash = "sha256:78ed9ee06ffcebba4366ac7bf23c17da492bb561da99844dce002ac0756e6e2a"
 
 [[package]]
 name = "web_http1"
 source = "git+https://github.com/CeeSafe/CeeSafe.Web.git"
-commit = "c4b27880cec4350894393344651497d54cffce1d"
+commit = "63dbf262a6bf40f773b195371c62fbba88f7dd43"
 dir = "packages/web_http1"
-hash = "sha256:b947330c04f96d4325053ed36649af974a28eb0d0d8d6f03020dd59f3da8fe40"
+hash = "sha256:5c989bcf8ae1f1e99bc54a4d12e77b1f641dfa8531f518d8454a70347966150f"
 
 [[package]]
 name = "web_http2"
 source = "git+https://github.com/CeeSafe/CeeSafe.Web.git"
-commit = "c4b27880cec4350894393344651497d54cffce1d"
+commit = "63dbf262a6bf40f773b195371c62fbba88f7dd43"
 dir = "packages/web_http2"
-hash = "sha256:f9fb11ada7f934c951b9230c5843ea0f2cfc72d7457f2657b7d131ad25f6307a"
+hash = "sha256:247ce19812eff5b632dcda2ff0458ea2b31dd42123ce1b5f9313f58caa5e9ba5"
 
 [[package]]
 name = "web_tls"
 source = "git+https://github.com/CeeSafe/CeeSafe.Web.git"
-commit = "c4b27880cec4350894393344651497d54cffce1d"
+commit = "63dbf262a6bf40f773b195371c62fbba88f7dd43"
 dir = "packages/web_tls"
-hash = "sha256:23880c13dc951ad7e4869018f2e6992aa2de5b1645133adcf14c93b9b900c3ef"
+hash = "sha256:4bcb33fdab214477f03fdb7b04131d611dcac946eccb6eaa325e0e1dbee0b736"
 
 [[package]]
 name = "web_transport"
 source = "git+https://github.com/CeeSafe/CeeSafe.Web.git"
-commit = "c4b27880cec4350894393344651497d54cffce1d"
+commit = "63dbf262a6bf40f773b195371c62fbba88f7dd43"
 dir = "packages/web_transport"
-hash = "sha256:6950d4d4b23d5252c99d4d529605228fc99626bd16e62ab20fc14f4f02b28115"
+hash = "sha256:57e84fb11a709f2da105b0f2fbcb6cc4e53d44e82ac92ba51d7c263df792b29a"
 
 [[package]]
 name = "web_ws"
 source = "git+https://github.com/CeeSafe/CeeSafe.Web.git"
-commit = "c4b27880cec4350894393344651497d54cffce1d"
+commit = "63dbf262a6bf40f773b195371c62fbba88f7dd43"
 dir = "packages/web_ws"
-hash = "sha256:a39acfb6dbfcc1fc4d85fe1aad93d73e7c4edb111ed6733406a8b7bbea2c777b"
+hash = "sha256:62961f96c007d3e26b3a4dfecaf8f8bc0c556b5f6913a7a42768d2aa0960646b"

@@ -10,6 +10,6 @@ ceesafec = ">=0.95.77"       # ceetls_web's floor (CeeSafe ADRs 0324, 0332, 0336
 web_core = { git = "https://github.com/CeeSafe/CeeSafe.Web.git", rev = "63dbf262a6bf40f773b195371c62fbba88f7dd43", dir = "packages/web_core" }
 web_transport = { git = "https://github.com/CeeSafe/CeeSafe.Web.git", rev = "63dbf262a6bf40f773b195371c62fbba88f7dd43", dir = "packages/web_transport" }
 # TLS: ceetls, TLS written in CeeSafe (web_tls's API, no OpenSSL). An app that also uses CeeSafeLibs' webrtc needs both at one ceetls revision (N0326).
-ceetls_web = { git = "https://github.com/CeeSafe/ceetls.git", rev = "972652bc7c8bb7562f1bcc7f044b8a350507b120", dir = "web" }
+ceetls_web = { git = "https://github.com/CeeSafe/ceetls.git", rev = "7b73ff159fa31aa0f3a5e2a993e7ec859346dc1c", dir = "web" }
 # Base64, for the WebSocket handshake's key.
 encoding = { git = "https://github.com/CeeSafe/CeeSafeLibs.git", rev = "ca0a13fec248bbe192f0b61b930c8b8259175eed", dir = "encoding" }

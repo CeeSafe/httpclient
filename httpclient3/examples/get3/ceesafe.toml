@@ -7,5 +7,5 @@ kind = "executable"
 httpclient3 = { path = "../.." }
 httpclient = { path = "../../.." }
 web_core = { git = "https://github.com/CeeSafe/CeeSafe.Web.git", rev = "63dbf262a6bf40f773b195371c62fbba88f7dd43", dir = "packages/web_core" }
-ceetls_web = { git = "https://github.com/CeeSafe/ceetls.git", rev = "972652bc7c8bb7562f1bcc7f044b8a350507b120", dir = "web" }
-ceetls_quic = { git = "https://github.com/CeeSafe/ceetls.git", rev = "972652bc7c8bb7562f1bcc7f044b8a350507b120", dir = "quic" }
+ceetls_web = { git = "https://github.com/CeeSafe/ceetls.git", rev = "7b73ff159fa31aa0f3a5e2a993e7ec859346dc1c", dir = "web" }
+ceetls_quic = { git = "https://github.com/CeeSafe/ceetls.git", rev = "7b73ff159fa31aa0f3a5e2a993e7ec859346dc1c", dir = "quic" }

@@ -3,13 +3,13 @@
 [[package]]
 name = "ceetls"
 source = "git+https://github.com/CeeSafe/ceetls.git"
-commit = "972652bc7c8bb7562f1bcc7f044b8a350507b120"
-hash = "sha256:b53034b4faa164418aec83d85a3305c8482e89990a046656a6cd9b0879d4e01e"
+commit = "7b73ff159fa31aa0f3a5e2a993e7ec859346dc1c"
+hash = "sha256:1f027d0f284ab898bbb658ce829cdeb40a9cca7d24cbdcc6a652c9143cacf463"
 
 [[package]]
 name = "ceetls_web"
 source = "git+https://github.com/CeeSafe/ceetls.git"
-commit = "972652bc7c8bb7562f1bcc7f044b8a350507b120"
+commit = "7b73ff159fa31aa0f3a5e2a993e7ec859346dc1c"
 dir = "web"
 hash = "sha256:8e7dd1b7ccf5318c1951206124fb72f857878347803db747ecbc6c72aa8197a2"
 

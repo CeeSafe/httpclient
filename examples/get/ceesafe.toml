@@ -5,5 +5,5 @@ kind = "executable"
 
 [dependencies]
 httpclient = { path = "../.." }
-web_core = { git = "https://github.com/CeeSafe/CeeSafe.Web.git", rev = "63dbf262a6bf40f773b195371c62fbba88f7dd43", dir = "packages/web_core" }
-ceetls_web = { git = "https://github.com/CeeSafe/ceetls.git", rev = "7b73ff159fa31aa0f3a5e2a993e7ec859346dc1c", dir = "web" }
+web_core = { git = "https://github.com/CeeSafe/CeeSafe.Web.git", rev = "7cf72e0113f37737226ab3b99d5980c6bd178fa0", dir = "packages/web_core" }
+ceetls_web = { git = "https://github.com/CeeSafe/ceetls.git", rev = "a4d75a3655c705cdff4c5b067faa6db60d26e04f", dir = "web" }

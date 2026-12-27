@@ -329,6 +329,4 @@ Building needs ceesafec 0.95.77 or later (ceetls's floor); no OpenSSL. httpclien
 
 ## License
 
-httpclient, httpclient3 and httpclient_json are licensed under the GNU General Public License, version 2 only ([COPYING](COPYING)),
-as CeeSafe and CeeSafe.Web are, with an exception that permits linking them with OpenSSL
-([COPYING.OPENSSL](COPYING.OPENSSL)), which they do through `web_tls` and `web_quic`.
+httpclient, httpclient3 and httpclient_json are licensed under the MIT licence ([LICENSE](LICENSE)).

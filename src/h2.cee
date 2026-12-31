@@ -1406,13 +1406,23 @@ struct H2Taken {
 
 /// One read from `link` into `into`, given up when `signal` is raised first: the count (0 at the end of the
 /// stream), or null if the signal came and nothing was read.
+///
+/// What was read is always given, also when the task is cancelled meanwhile. The reader of a connection reads for all
+/// its streams, so bytes that went missing here would put the frames of all of them out of step. On Windows a read is
+/// already with the system when it is cancelled and may still end with bytes, and a race in which both sides are
+/// cancelled gives the signal's error alone; so the count is kept beside the race.
 async fn readOrSignal(
     link: borrow mut Link,
     signal: borrow AsyncSignal,
     into: SliceMut<u8>,
 ) -> Result<usize?, NetError> {
+    let count = Cell<usize?>.create(null);
     let raced: Result<Raced<usize>, NetError> = await Async.race(
-        async () => await link.read(into),
+        async () => {
+            let n = await link.read(into)?;
+            count.set(Some(n));
+            return Ok(n);
+        },
         async () => {
             match (await signal.wait()) {
                 Ok() => { return Ok(0); }
@@ -1420,11 +1430,11 @@ async fn readOrSignal(
             }
         },
     );
-    let r = raced?;
-    if (r.winner == 0) {
-        return Ok(Some(r.value));
+    if (count.get() is Some(n)) {
+        return Ok(Some(n));
     }
-    return Ok(r.other);
+    let _ = raced?;
+    return Ok(null);
 }
 
 /// Appends a frame's nine-byte header (RFC 9113 §4.1).

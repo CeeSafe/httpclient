@@ -650,3 +650,40 @@ async fn h2UnsentRequestMovesOn() -> Result<void, TestFailure> {
     Check.equalBytes("delivered".bytes(), response.body())?;
     return Ok();
 }
+
+/// Reads all that `link` has, each read cancelled while it is under way, and gives the bytes in the order they came.
+async fn readCancelled(link: borrow mut Link, count: usize) -> Result<Vector<u8>, NetError> {
+    var out = Vector<u8>.create();
+    let quiet = AsyncSignal.create();
+    for (_ in 0..count) {
+        var into = [0u8; 4];
+        let got = Cell<usize>.create(0);
+        let timed: Result<void, NetError> = await Async.timeout(
+            2,
+            NetError.TimedOut,
+            async () => {
+                if (await readOrSignal(link, quiet, mut into[..])? is Some(n)) {
+                    got.set(n);
+                }
+                return Ok();
+            },
+        );
+        match (out.extend(into[0..got.get()])) {
+            Ok() => {}
+            Err(_) => { return Err(NetError.LimitExceeded); }
+        }
+    }
+    return Ok(out);
+}
+
+@test
+async fn aCancelledReadKeepsWhatItBrought() -> Result<void, TestFailure> {
+    // Reads that are with the system already, as on Windows: they finish although they are cancelled.
+    let mock = made(MockTransport.create("abcdefghijkl".bytes()))?.withPause(20).withCompletingReads();
+    var link = Link { wire: Wire.Plain(PlainStream.mock(mock)) };
+    let bytes = match (await readCancelled(mut link, 3)) {
+        Ok(all) => all,
+        Err(_) => { return Check.fail("a read failed"); }
+    };
+    return Check.equalText("abcdefghijkl", StringView.fromUtf8(bytes.view()) ?? "");
+}
